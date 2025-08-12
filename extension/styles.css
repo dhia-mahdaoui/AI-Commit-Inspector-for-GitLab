@@ -1,0 +1,447 @@
+/*
+ * Styles for the AI Commit Inspector UI injected into GitLab.
+ */
+
+ .ai-inspector-container {
+    border: 1px solid #4a5568;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    background-color: #2d3748; /* Modern Dark Gray Background */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+.ai-inspector-container h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #f7fafc;
+    border-bottom: 1px solid #4a5568;
+    padding-bottom: 8px;
+}
+
+.ai-inspector-container h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #cbd5e0;
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.ai-inspector-container p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.ai-inspector-container strong {
+    font-weight: 600;
+}
+
+.ai-inspector-container .analysis-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.ai-inspector-container .analysis-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #f7fafc;
+    margin: 0;
+}
+
+.ai-inspector-container .analysis-header code {
+    font-family: monospace;
+    background-color: #4a5568;
+    color: #e2e8f0;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.ai-inspector-container .analysis-section {
+    background-color: #4a5568; /* Darker Gray for sections */
+    border: 1px solid #718096;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.ai-inspector-container .analysis-section h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ai-inspector-container .analysis-section p,
+.ai-inspector-container .analysis-section ul {
+    margin: 0;
+}
+
+.ai-inspector-container .analysis-section ul {
+    padding-left: 20px;
+    list-style-type: none;
+}
+
+.ai-inspector-container .analysis-section li {
+    margin-bottom: 12px;
+    padding-left: 24px;
+    position: relative;
+}
+
+.ai-inspector-container .analysis-section li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    font-size: 18px;
+    line-height: 1.2;
+    color: #a0aec0;
+}
+
+.ai-inspector-container .summary-content {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.ai-inspector-container .report-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/*
+ * Styles for the Options page (options.html)
+ */
+
+body {
+    background-color: #1a202c;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    color: #e2e8f0;
+}
+
+.options-container {
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 24px;
+}
+
+h1, h2 {
+    font-weight: 600;
+    color: #f7fafc;
+}
+
+h1 {
+    font-size: 28px;
+    border-bottom: 1px solid #4a5568;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.card {
+    background-color: #2d3748;
+    border: 1px solid #4a5568;
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #cbd5e0;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #4a5568;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background-color: #1a202c;
+    color: #e2e8f0;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #4299e1;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #3182ce;
+}
+
+.btn-secondary {
+    background-color: #718096;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #4a5568;
+}
+
+.rule-list-container .no-rules-message {
+    color: #a0aec0;
+    text-align: center;
+    padding: 20px;
+    background-color: #4a5568;
+    border-radius: 4px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background-color: #2d3748;
+    border: 1px solid #4a5568;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.rule-item-details {
+    flex-grow: 1;
+}
+
+.rule-item-name {
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: #f7fafc;
+}
+
+.rule-item-pattern {
+    font-family: monospace;
+    font-size: 13px;
+    color: #cbd5e0;
+    background-color: #1a202c;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.rule-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rule-item-actions .btn {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #718096;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #48bb78;
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* Styles for vulnerability severity */
+.severity-critical, .severity-critical strong {
+    color: #fc8181; /* Modern Red */
+}
+.severity-critical::before { color: #fc8181; }
+
+.severity-high, .severity-high strong {
+    color: #f56565; /* Lighter Red */
+}
+.severity-high::before { color: #f56565; }
+
+.severity-medium, .severity-medium strong {
+    color: #f6ad55; /* Modern Orange */
+}
+.severity-medium::before { color: #f6ad55; }
+
+.severity-low, .severity-low strong {
+    color: #f6e05e; /* Modern Yellow */
+}
+.severity-low::before { color: #f6e05e; }
+
+.severity-unknown {
+    color: #a0aec0; /* Modern Grey */
+}
+
+.ai-inspector-details {
+    margin-top: 16px;
+}
+
+.ai-inspector-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 8px;
+    border-radius: 4px;
+    background-color: #4a5568;
+    color: #cbd5e0;
+    transition: background-color 0.2s;
+}
+
+.ai-inspector-details summary:hover {
+    background-color: #2d3748;
+}
+
+.ai-inspector-details ul {
+    margin-top: 8px;
+    padding-left: 20px;
+}
+
+.ai-inspector-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background-color: #4299e1;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.ai-inspector-link:hover {
+    background-color: #3182ce;
+}
+
+/* Popup-specific styles */
+.popup-container {
+    width: 400px;
+    padding: 15px;
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+.popup-header {
+    border-bottom: 1px solid #4a5568;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.popup-header h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #f7fafc;
+}
+
+.popup-header .form-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.popup-header input[type="text"] {
+    flex-grow: 1;
+}
+
+.analysis-container {
+    margin-top: 15px;
+}
+
+.no-report-message {
+    color: #a0aec0;
+    text-align: center;
+    padding: 20px;
+    background-color: #4a5568;
+    border-radius: 4px;
+}
+
+.popup-footer {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #a0aec0;
+}
+
+.options-link {
+    color: #63b3ed;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.options-link:hover {
+    color: #90cdf4;
+    text-decoration: underline;
+}

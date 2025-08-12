@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report for Commit {{ commit_sha[:7] }}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="ai-inspector-container" style="max-width: 900px; margin: 24px auto;">
+        <div class="analysis-header">
+            <h2>Analysis Report for Commit <code>{{ commit_sha }}</code></h2>
+        </div>
+
+        <div class="analysis-section">
+            <h3>Summary of Changes</h3>
+            <div class="summary-content">{{ analysis.analysis.summary_of_changes | safe }}</div>
+        </div>
+
+        <div class="analysis-section">
+            <h3>Security Analysis</h3>
+            <p>{{ analysis.analysis.security_analysis | safe }}</p>
+        </div>
+
+        <div class="analysis-section">
+            <h3>Detected Vulnerabilities</h3>
+            {% if analysis.sast_issues %}
+                <ul>
+                    {% for issue in analysis.sast_issues %}
+                        <li class="severity-{{ issue.severity.lower() }}">
+                            <strong>{{ issue.severity.upper() }}</strong>: {{ issue.description }}
+                            (File: <code>{{ issue.file_path }}</code>, Line: {{ issue.line }})
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No specific vulnerabilities detected by SAST.</p>
+            {% endif %}
+        </div>
+
+        <div class="analysis-section">
+            <h3>Potential Issues & Risks</h3>
+            <ul>
+                {% for item in analysis.analysis.potential_issues_and_risks %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="analysis-section">
+            <h3>Suggestions for Improvement</h3>
+            <ul>
+                {% for item in analysis.analysis.suggestions_for_improvement %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

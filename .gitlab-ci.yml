@@ -1,0 +1,56 @@
+# .gitlab-ci.yml
+
+# Defines the stages for the CI/CD pipeline.
+# Jobs are executed in the order of stages.
+stages:
+  - lint
+  - test
+
+# Use a consistent, lightweight Python image for all jobs.
+image: python:3.10-slim
+
+# This block is executed before each job's script commands.
+before_script:
+  - echo "Preparing environment..."
+  - pip install --upgrade pip
+  # Install application dependencies from requirements.txt
+  - pip install -r requirements.txt
+  # Install development tools for linting and testing.
+  - pip install ruff pytest pytest-cov
+  - echo "Dependencies installed successfully."
+
+# Job to lint the codebase for style and errors using Ruff.
+lint-code:
+  stage: lint
+  script:
+    - echo "Running linter..."
+    # Ruff's check command quickly finds errors, style issues, and more.
+    - ruff check .
+  # Allow this job to fail without stopping the pipeline. This is useful
+  # when introducing new linters, as it lets developers see the report
+  # without blocking their work.
+  allow_failure: true
+
+# Job to check code formatting consistency with Ruff.
+format-check:
+  stage: lint
+  script:
+    - echo "Checking code formatting..."
+    # The --check flag reports formatting differences without modifying files.
+    - ruff format --check .
+  allow_failure: true
+
+# Job to run the automated test suite using pytest.
+run-tests:
+  stage: test
+  script:
+    - echo "Running automated tests..."
+    # Set PYTHONPATH to the project root. This ensures that imports within the
+    # application (e.g., from backend.utils import...) resolve correctly when
+    # running tests from the root directory.
+    - export PYTHONPATH="."
+    # Run pytest on the tests directory and generate a coverage report.
+    - pytest --cov=backend --cov-report=term-missing backend/tests/
+  # GitLab can parse the coverage percentage from the job log.
+  # This regex extracts the final "TOTAL" coverage percentage.
+  coverage: '/(?i)TOTAL.*\s+(\d+\%)/'

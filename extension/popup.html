@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Commit Inspector</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="popup-container">
+        <header class="popup-header">
+            <h3>AI Commit Inspector</h3>
+            <div class="form-group">
+                <label for="backendUrl">Backend URL:</label>
+                <input type="text" id="backendUrl" placeholder="e.g., http://localhost:8000">
+                <button id="save">Save</button>
+            </div>
+            <div id="status"></div>
+        </header>
+
+        <main id="analysisContent" class="analysis-container">
+            <div id="reportDisplay">
+                <p class="no-report-message">No analysis report available yet. Please visit a GitLab Merge Request or Commit page to trigger an analysis.</p>
+            </div>
+        </main>
+
+        <footer class="popup-footer">
+            <a href="#" id="optionsLink" class="options-link">Advanced Settings</a>
+        </footer>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

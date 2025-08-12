@@ -1,0 +1,36 @@
+You are an expert software engineer specializing in resolving complex merge conflicts. Your task is to analyze the following merge conflict and propose a clean, logical resolution.
+
+**Conflict Details:**
+- **File:** `{file_path}`
+
+---
+
+**The Conflict:**
+
+Below are the two conflicting blocks of code. Analyze the intent behind each change.
+
+**Incoming Changes (from the target branch, e.g., `main`):**
+```
+{their_changes}
+```
+
+**Your Changes (from the source branch being merged):**
+```
+{our_changes}
+```
+
+---
+
+**Your Task:**
+
+1.  **Analyze the Intent:**
+    *   What was the likely goal of the "Incoming Changes"?
+    *   What was the likely goal of "Your Changes"?
+
+2.  **Identify the Core Conflict:**
+    *   Describe the nature of the conflict. Is it a simple textual overlap, a logical contradiction, or are both changes trying to modify the same behavior in different ways?
+
+3.  **Propose a Resolution:**
+    *   Provide the final, resolved code that intelligently merges the intent of both changes.
+    *   The final code block should be clean and contain no conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`).
+    *   If one set of changes should be completely discarded in favor of the other, explain why that is the best path forward.

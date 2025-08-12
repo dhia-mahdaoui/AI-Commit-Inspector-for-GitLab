@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Rules Configuration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="options-container">
+        <h1>Custom Analysis Rules</h1>
+        <p>Define rules to guide the AI analysis for specific files. Rules are matched in the order they are listed.</p>
+
+        <div class="rule-form-container card">
+            <h2 id="form-title">Add New Rule</h2>
+            <form id="rule-form">
+                <input type="hidden" id="rule-id">
+                <div class="form-group">
+                    <label for="rule-name">Rule Name</label>
+                    <input type="text" id="rule-name" placeholder="e.g., Check for SQL Injection" required>
+                </div>
+                <div class="form-group">
+                    <label for="file-pattern">File Pattern (glob)</label>
+                    <input type="text" id="file-pattern" placeholder="e.g., **/*.py, src/api/**/*.js" required>
+                </div>
+                <div class="form-group">
+                    <label for="rule-prompt">AI Instruction</label>
+                    <textarea id="rule-prompt" rows="4" placeholder="e.g., Scrutinize all database queries in this file for potential SQL injection vulnerabilities." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Rule</button>
+                    <button type="button" id="cancel-edit" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="rule-list-container">
+            <h2>Existing Rules</h2>
+            <div id="rule-list">
+                <!-- Rules will be dynamically inserted here -->
+                <p class="no-rules-message">No custom rules defined yet.</p>
+            </div>
+        </div>
+    </div>
+    <script src="options.js"></script>
+</body>
+</html>

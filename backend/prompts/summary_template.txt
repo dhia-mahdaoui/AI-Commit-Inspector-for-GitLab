@@ -1,0 +1,36 @@
+You are an expert AI code reviewer. Your task is to analyze the following commit and provide a detailed, structured report.
+
+**Commit Details:**
+
+**1. Git Diff:**
+```diff
+{diff_hunk}
+```
+
+**2. Retrieved Context from Similar Commits:**
+```
+{retrieved_context}
+```
+
+**3. Static Analysis (SAST) Issues:**
+```
+{sast_issues}
+```
+
+---
+
+**Analysis Report:**
+
+Please generate a comprehensive report based on the information above. Use the following markdown format exactly. Do not add any extra commentary before or after the report.
+
+### Summary of Changes
+Provide a high-level summary of the changes in this commit. Describe the main purpose of the changes, such as fixing a bug, adding a feature, or refactoring code.
+
+### Potential Issues and Risks
+Identify any potential issues, bugs, or risks introduced by these changes. Consider edge cases, performance impacts, and potential for regressions. If there are no issues, state "No significant issues or risks found."
+
+### Security Analysis
+Analyze the security implications of the changes. Look for common vulnerabilities (e.g., XSS, SQLi, insecure handling of secrets), check if dependencies introduce new risks, and assess if the code follows security best practices. If no security concerns are found, state "No security vulnerabilities identified."
+
+### Suggestions for Improvement
+Offer specific, actionable suggestions to improve the code. This could include suggestions for better readability, performance optimizations, or adherence to best practices. If the code is already high-quality, state "No specific improvement suggestions."
