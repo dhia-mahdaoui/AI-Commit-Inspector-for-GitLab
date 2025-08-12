@@ -26,7 +26,7 @@ AI-powered, privacy-first commit analysis — detect risks, suggest improvements
 📦 Quick Start
 ```bash
 # 1. Clone the repo
-git clone <your-repository-url> && cd <repository-name>
+git clone https://github.com/dhia-mahdaoui/AI-Commit-Inspector-for-GitLab.git && cd AI-Commit-Inspector-for-GitLab
 
 # 2. Create & activate virtual environment
 python -m venv venv
